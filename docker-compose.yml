@@ -1,0 +1,45 @@
+services:
+  # Đổi tên service từ 'app' thành 'blog_app' để dễ phân biệt (hoặc giữ nguyên 'app' cũng được nhưng phải đổi container_name)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blog-api:latest # Đổi tên image
+    container_name: blog-api-container # [QUAN TRỌNG] Phải khác tên container dự án 1
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - blog_net # Đổi tên network
+
+  blog_nginx:
+    image: nginx:alpine
+    container_name: blog_nginx # [QUAN TRỌNG] Phải khác tên container dự án 1
+    ports:
+      - "8001:80" # [QUAN TRỌNG] Cổng 8000 đã bị dự án 1 chiếm, phải đổi sang 8001 (hoặc số khác)
+    volumes:
+      - ./:/var/www/html
+      - ./nginx/app.conf:/etc/nginx/conf.d/app.conf
+    depends_on:
+      - app
+    networks:
+      - blog_net
+
+  db:
+    image: mysql:8.0
+    container_name: blog_mysql # [QUAN TRỌNG] Phải khác tên container dự án 1
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: blog_db # Đổi tên DB
+    ports:
+      - "3309:3306" # [QUAN TRỌNG] Cổng 3308 đã dùng, đổi sang 3309
+    volumes:
+      - blog_db_data:/var/lib/mysql
+    networks:
+      - blog_net
+
+networks:
+  blog_net: # Khai báo network mới cho dự án này
+
+volumes:
+  blog_db_data:

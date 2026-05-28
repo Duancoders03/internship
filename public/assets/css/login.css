@@ -1,0 +1,73 @@
+body {
+    background-color: #06D7A0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Roboto", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+
+.login-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-control {
+    border-radius: 20px;
+}
+
+.btn-primary {
+    border-radius: 20px;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.btn-primary:hover {
+    background-color: #0044cc;
+}
+
+.invalid-feedback {
+    font-size: 0.875rem;
+}
+
+/* Responsive cho mobile */
+@media (max-width: 576px) {
+    .login-container {
+        max-width: 300px; /* Thu nhỏ container */
+        padding: 20px; /* Giảm padding */
+    }
+
+    .login-container h2 {
+        font-size: 1.5rem; /* Thu nhỏ tiêu đề */
+        margin-bottom: 20px;
+    }
+
+    .form-control {
+        font-size: 14px; /* Thu nhỏ chữ trong input */
+    }
+
+    .btn-primary {
+        padding: 8px; /* Giảm padding nút */
+        font-size: 14px; /* Thu nhỏ chữ nút */
+    }
+
+    .invalid-feedback {
+        font-size: 0.75rem; /* Thu nhỏ thông báo lỗi */
+    }
+
+    a.text-center {
+        font-size: 14px; /* Thu nhỏ chữ link */
+    }
+}
